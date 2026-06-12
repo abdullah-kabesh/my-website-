@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdullah Yasser — Mechatronics Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #080D1A;
+      --surface:   #0F1628;
+      --card:      #141C32;
+      --border:    #1E2A45;
+      --blue:      #2D7DD2;
+      --blue-glow: rgba(45,125,210,0.18);
+      --amber:     #F4A261;
+      --text:      #E8EDF5;
+      --muted:     #7B8BAA;
+      --mono:      'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(8,13,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 2.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* circuit SVG background */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 70% 50%, rgba(45,125,210,0.07) 0%, transparent 60%),
+        radial-gradient(circle at 20% 80%, rgba(244,162,97,0.04) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .circuit-bg {
+      position: absolute; top: 0; right: 0;
+      width: 55%; height: 100%; opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.8rem; color: var(--blue);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 2rem; height: 1px; background: var(--blue);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700; line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+    h1 .last { color: var(--blue); }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 400; color: var(--muted);
+      margin-bottom: 1.75rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-title strong { color: var(--amber); font-weight: 600; }
+
+    .hero-bio {
+      max-width: 560px;
+      font-size: 1rem; color: var(--muted);
+      line-height: 1.75; margin-bottom: 2.5rem;
+    }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.75rem; border-radius: 6px;
+      font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--blue); color: #fff;
+      box-shadow: 0 0 20px rgba(45,125,210,0.3);
+    }
+    .btn-primary:hover { background: #3d8de2; box-shadow: 0 0 28px rgba(45,125,210,0.5); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; flex-wrap: wrap;
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem; font-weight: 700; color: var(--text);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--blue); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5rem 2.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem; color: var(--blue);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+    h2 span { color: var(--blue); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .skill-card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .skill-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem; font-weight: 600;
+      margin-bottom: 0.75rem; color: var(--text);
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem; padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(45,125,210,0.1);
+      color: var(--blue);
+      border: 1px solid rgba(45,125,210,0.2);
+    }
+    .tag.amber {
+      background: rgba(244,162,97,0.1);
+      color: var(--amber);
+      border-color: rgba(244,162,97,0.2);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.75rem;
+      display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--blue);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .project-card:hover { border-color: var(--border); transform: translateY(-3px); }
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .project-type {
+      font-family: var(--mono);
+      font-size: 0.7rem; color: var(--blue);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 0.75rem; line-height: 1.3;
+    }
+    .project-card p { font-size: 0.875rem; color: var(--muted); flex: 1; margin-bottom: 1.25rem; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--surface); }
+
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item {
+      padding-left: 2rem; margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -4px; top: 6px;
+      width: 9px; height: 9px;
+      border-radius: 50%; background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+    }
+    .timeline-date {
+      font-family: var(--mono);
+      font-size: 0.75rem; color: var(--blue);
+      margin-bottom: 0.3rem;
+    }
+    .timeline-item h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem; font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .timeline-company { font-size: 0.875rem; color: var(--amber); margin-bottom: 0.6rem; }
+    .timeline-item ul { list-style: none; }
+    .timeline-item ul li {
+      font-size: 0.875rem; color: var(--muted);
+      padding: 0.2rem 0;
+      padding-left: 1rem; position: relative;
+    }
+    .timeline-item ul li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--blue); font-size: 0.7rem;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.5rem;
+    }
+    .edu-date { font-family: var(--mono); font-size: 0.75rem; color: var(--blue); margin-bottom: 0.5rem; }
+    .edu-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .edu-card .school { font-size: 0.875rem; color: var(--amber); margin-bottom: 0.5rem; }
+    .edu-card p { font-size: 0.825rem; color: var(--muted); }
+
+    /* ── LANGUAGES ── */
+    .lang-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .lang-pill {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 50px; padding: 0.6rem 1.25rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .lang-pill .flag { font-size: 1.2rem; }
+    .lang-pill .lang-info { }
+    .lang-name { font-weight: 600; font-size: 0.9rem; }
+    .lang-level { font-size: 0.75rem; color: var(--muted); font-family: var(--mono); }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    #contact p { color: var(--muted); max-width: 480px; margin: -1.5rem auto 2.5rem; font-size: 0.95rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      text-align: center;
+      font-size: 0.8rem; color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.25rem; }
+      #hero { padding: 6rem 1.25rem 3rem; }
+      .hero-stats { gap: 2rem; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Abdullah<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- circuit SVG pattern -->
+  <svg class="circuit-bg" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="100" y1="0" x2="100" y2="800" stroke="#2D7DD2" stroke-width="1"/>
+    <line x1="200" y1="0" x2="200" y2="800" stroke="#2D7DD2" stroke-width="0.5"/>
+    <line x1="350" y1="0" x2="350" y2="800" stroke="#2D7DD2" stroke-width="1"/>
+    <line x1="500" y1="0" x2="500" y2="800" stroke="#2D7DD2" stroke-width="0.5"/>
+    <line x1="0" y1="150" x2="600" y2="150" stroke="#2D7DD2" stroke-width="1"/>
+    <line x1="0" y1="300" x2="600" y2="300" stroke="#2D7DD2" stroke-width="0.5"/>
+    <line x1="0" y1="500" x2="600" y2="500" stroke="#2D7DD2" stroke-width="1"/>
+    <line x1="0" y1="650" x2="600" y2="650" stroke="#2D7DD2" stroke-width="0.5"/>
+    <!-- nodes -->
+    <circle cx="100" cy="150" r="5" fill="#2D7DD2"/>
+    <circle cx="350" cy="300" r="5" fill="#F4A261"/>
+    <circle cx="200" cy="500" r="4" fill="#2D7DD2"/>
+    <circle cx="500" cy="150" r="4" fill="#2D7DD2"/>
+    <circle cx="100" cy="650" r="5" fill="#F4A261"/>
+    <circle cx="500" cy="500" r="5" fill="#2D7DD2"/>
+    <!-- traces -->
+    <path d="M100 150 L200 150 L200 300 L350 300" stroke="#2D7DD2" stroke-width="1.5" fill="none"/>
+    <path d="M350 300 L350 500 L500 500" stroke="#F4A261" stroke-width="1" fill="none"/>
+    <path d="M100 500 L200 500 L200 650 L100 650" stroke="#2D7DD2" stroke-width="1" fill="none"/>
+    <path d="M500 150 L500 300" stroke="#2D7DD2" stroke-width="0.8" fill="none"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Automotive Mechatronics Engineer</p>
+    <h1>Abdullah<br /><span class="last">Yasser</span></h1>
+    <p class="hero-title">EV Powertrain · Embedded Systems · <strong>Available 2025</strong></p>
+    <p class="hero-bio">
+      Mechatronics engineer with hands-on experience in EV powertrain design,
+      embedded systems, and vehicle diagnostics. Fluent in German, English, and Arabic.
+      Building at the intersection of hardware, software, and the future of mobility.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:abdullahkabesh16@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="#projects" class="btn btn-outline">View Projects</a>
+      <a href="https://www.linkedin.com/in/abdullah03-kabesh" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Internships</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4<span>+</span></div>
+        <div class="stat-label">Engineering Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Languages Spoken</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">B<span>.Sc</span></div>
+        <div class="stat-label">Mechatronics, GIU Cairo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">Capabilities</p>
+    <h2>Technical <span>Skills</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">⚡</div>
+        <h3>EV & Powertrain</h3>
+        <div class="skill-tags">
+          <span class="tag">EV Powertrain Design</span>
+          <span class="tag">BMS Logic</span>
+          <span class="tag">Hub Motor</span>
+          <span class="tag">Hybrid Technologies</span>
+          <span class="tag">Vehicle Dynamics</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🔧</div>
+        <h3>Embedded Systems</h3>
+        <div class="skill-tags">
+          <span class="tag">Embedded C</span>
+          <span class="tag">ATmega / Arduino</span>
+          <span class="tag">Sensors & Signal Processing</span>
+          <span class="tag">Control Logic</span>
+          <span class="tag">OBD Diagnostics</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🖥️</div>
+        <h3>Engineering Software</h3>
+        <div class="skill-tags">
+          <span class="tag">MATLAB / Simulink</span>
+          <span class="tag">Autodesk Fusion 360</span>
+          <span class="tag">SolidWorks</span>
+          <span class="tag">AutoCAD</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🐍</div>
+        <h3>Programming & AI</h3>
+        <div class="skill-tags">
+          <span class="tag amber">Python</span>
+          <span class="tag amber">YOLOv8</span>
+          <span class="tag amber">Machine Learning</span>
+          <span class="tag amber">Image Processing</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🏭</div>
+        <h3>Industrial & Process</h3>
+        <div class="skill-tags">
+          <span class="tag">Instrumentation & Control</span>
+          <span class="tag">PAGA / Fiber Optic</span>
+          <span class="tag">Rotating Equipment</span>
+          <span class="tag">Fluid Mechanics</span>
+          <span class="tag">Thermodynamics</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🌍</div>
+        <h3>Languages</h3>
+        <div class="skill-tags">
+          <span class="tag amber">Arabic — Native</span>
+          <span class="tag amber">German — C1</span>
+          <span class="tag amber">English — C1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">Work</p>
+    <h2>Featured <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <p class="project-type">Bachelor Thesis · Hardware + Software</p>
+        <h3>E-Bike Powertrain Design & Implementation</h3>
+        <p>Full EV powertrain system designed in MATLAB/Simulink — including BMS logic, electrical circuit design, and drivetrain dynamics simulation. Implemented in hardware with hub motor, controller, and battery pack integration.</p>
+        <div class="project-stack">
+          <span class="tag">MATLAB</span>
+          <span class="tag">Simulink</span>
+          <span class="tag">BMS</span>
+          <span class="tag">Hub Motor</span>
+          <span class="tag amber">Hardware</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <p class="project-type">Computer Vision · Python</p>
+        <h3>Number Plate Recognition System</h3>
+        <p>Real-time vehicle license plate detection and recognition pipeline using YOLOv8 object detection. Designed for live video streams with high accuracy across different lighting conditions.</p>
+        <div class="project-stack">
+          <span class="tag amber">Python</span>
+          <span class="tag amber">YOLOv8</span>
+          <span class="tag amber">OpenCV</span>
+          <span class="tag">Real-time</span>
+          <span class="tag">Automotive</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <p class="project-type">Embedded Systems · ATmega</p>
+        <h3>Microcontroller-Based Elevator System</h3>
+        <p>Fully functional elevator control system built in hardware and software. Integrated sensor inputs, motor control logic, and multi-floor sequencing using ATmega microcontrollers and Embedded C.</p>
+        <div class="project-stack">
+          <span class="tag">Embedded C</span>
+          <span class="tag">ATmega</span>
+          <span class="tag">Motor Control</span>
+          <span class="tag">Sensors</span>
+          <span class="tag amber">Hardware</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <p class="project-type">Embedded · Automation</p>
+        <h3>Automatic Water Dispenser</h3>
+        <p>Automated dispensing system with real-time liquid level sensing and precision flow control. Combines sensor fusion, control logic, and actuator integration in a self-contained embedded hardware system.</p>
+        <div class="project-stack">
+          <span class="tag">Embedded C</span>
+          <span class="tag">Sensors</span>
+          <span class="tag">Flow Control</span>
+          <span class="tag amber">Hardware</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label">Career</p>
+    <h2>Work <span>Experience</span></h2>
+    <div class="timeline">
+
+      <div class="timeline-item fade-up">
+        <p class="timeline-date">Feb 2025 — Jun 2025</p>
+        <h3>After Sales Engineer</h3>
+        <p class="timeline-company">Abou Ghaly Motors — Mercedes-Benz, Cairo</p>
+        <ul>
+          <li>Diagnosed and resolved mechanical and electrical faults across 20–40 vehicles per week using OBD diagnostic tools</li>
+          <li>Performed software updates and telematics integration on modern vehicle platforms</li>
+          <li>Identified recurring failure patterns through systematic fault data review</li>
+          <li>Assisted with spare parts management and availability tracking</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <p class="timeline-date">Jan 2025 — Feb 2025</p>
+        <h3>Manufacturing Engineer Intern</h3>
+        <p class="timeline-company">NASCO Automotive Co., Cairo</p>
+        <ul>
+          <li>Supported production-line operations, quality inspections, and mechanical assembly</li>
+          <li>Followed industrial standards, safety procedures, and QC documentation</li>
+          <li>Developed understanding of component tolerances, alignment, and assembly integrity</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <p class="timeline-date">Jul 2024 — Aug 2024</p>
+        <h3>Engineering Intern — Mechanical, Instrumentation & Control</h3>
+        <p class="timeline-company">ENPPI (Engineering for the Petroleum & Process Industries), Cairo</p>
+        <ul>
+          <li>Trained within a major EPC contractor serving power generation, oil & gas, and utilities</li>
+          <li>Gained exposure to pumps, compressors, pressure vessels, HVAC, and storage systems</li>
+          <li>Assisted with instrumentation layouts, control panels, and interlock systems</li>
+          <li>Learned plant-wide industrial communication systems (PAGA, fiber optic, wireless)</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <p class="section-label">Academic</p>
+    <h2>Education <span>&</span> Languages</h2>
+    <div class="edu-grid" style="margin-bottom: 3rem;">
+      <div class="edu-card fade-up">
+        <p class="edu-date">Oct 2021 — Jul 2025</p>
+        <h3>B.Sc Automotive Mechatronics Engineering</h3>
+        <p class="school">German International University, Cairo</p>
+        <p>German-accredited institution with curriculum aligned to German engineering standards. Thesis: Design and Implementation of an E-Bike Powertrain System.</p>
+      </div>
+      <div class="edu-card fade-up">
+        <p class="edu-date">2019 — 2021</p>
+        <h3>International Baccalaureate Diploma</h3>
+        <p class="school">Rahn Schule Kairo</p>
+        <p>Higher Level: Mathematics, Physics, German. Graduated with strong quantitative and scientific foundation.</p>
+      </div>
+    </div>
+    <p class="section-label" style="margin-bottom: 1rem;">Languages</p>
+    <div class="lang-row">
+      <div class="lang-pill fade-up">
+        <span class="flag">🇪🇬</span>
+        <div class="lang-info">
+          <div class="lang-name">Arabic</div>
+          <div class="lang-level">Native</div>
+        </div>
+      </div>
+      <div class="lang-pill fade-up">
+        <span class="flag">🇩🇪</span>
+        <div class="lang-info">
+          <div class="lang-name">German</div>
+          <div class="lang-level">B2 – C1</div>
+        </div>
+      </div>
+      <div class="lang-pill fade-up">
+        <span class="flag">🇬🇧</span>
+        <div class="lang-info">
+          <div class="lang-name">English</div>
+          <div class="lang-level">C1 — Fluent</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Get in touch</p>
+    <h2>Let's <span>Connect</span></h2>
+    <p>Open to entry-level roles in automotive mechatronics, embedded systems, or AI engineering. Based in Cairo — open to relocation.</p>
+    <div class="contact-links">
+      <a href="mailto:abdullahkabesh16@gmail.com" class="btn btn-primary">abdullahkabesh16@gmail.com</a>
+      <a href="https://www.linkedin.com/in/abdullah03-kabesh" target="_blank" class="btn btn-outline">LinkedIn</a>
+      <a href="tel:+201227695494" class="btn btn-outline">+20 122 769 5494</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <code>Abdullah Yasser · Mechatronics Engineer · Cairo, Egypt · 2025</code>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
